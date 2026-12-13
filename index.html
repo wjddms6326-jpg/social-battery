@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304FFE">
+  <title>SOCIAL BATTERY · 오늘의 충전 플랜</title>
+  <style>
+    :root{--blue:#304ffe;--lime:#d7ff3f;--paper:#f5f5f0;--ink:#181b25;--muted:#777b86;--line:#e8e9ed;--charge:#d7ff3f}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e7e9f0;color:var(--ink);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button,select{cursor:pointer}button{color:inherit;touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:4px}svg{display:block;flex-shrink:0}a{color:inherit}.sprite{position:absolute;width:0;height:0;overflow:hidden}.app{max-width:440px;min-height:100dvh;margin:0 auto;background:#fff;overflow:hidden}.charge-stage{background:var(--blue);color:#fff;padding-bottom:43px}.header{height:78px;padding:23px 26px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:900;line-height:.96;letter-spacing:-.4px}.brand-mark{width:22px;height:28px;fill:var(--lime)}.header-note{font-size:10px;font-weight:700;border:1px solid #ffffff4d;border-radius:30px;padding:7px 10px;color:#f0f2ff}.hero{text-align:center;padding:18px 24px 0}.eyebrow{font-size:11px;color:#cbd3ff;margin-bottom:12px;font-weight:600}h1{font-size:32px;line-height:1.35;letter-spacing:-1.5px;font-weight:800;margin:0}.hero p{margin:10px 0 0;color:#dce1ff;font-size:12px;line-height:1.7}.energy{text-align:center;margin:0;padding:0 26px}.battery-scene{position:relative;padding:37px 0 26px;max-width:340px;margin:auto}.battery-control{width:264px;max-width:calc(100% - 32px);height:122px;margin:0 auto;position:relative;cursor:ew-resize;--progress:45%}.battery-control:after{content:"";position:absolute;right:-13px;top:39px;width:10px;height:44px;border-radius:0 5px 5px 0;background:#fff}.battery-frame{height:100%;border:4px solid #fff;border-radius:20px;padding:6px;position:relative}.battery-interior{height:100%;position:relative;background:#243fd1;border-radius:10px;overflow:hidden}.battery-fill{position:absolute;inset:0 auto 0 0;width:45%;background:var(--charge);transition:width .16s ease-out,background .2s;border-radius:5px}.battery-grid{position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(20% - 3px),#304ffe calc(20% - 3px),#304ffe 20%);pointer-events:none}.battery-bolt{position:absolute;left:calc(50% - 14px);top:34px;width:30px;height:51px;color:#fff;pointer-events:none}.battery-control input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.battery-control:focus-within{outline:2px solid var(--lime);outline-offset:8px;border-radius:20px}.battery-grip{position:absolute;bottom:-11px;left:clamp(12px,var(--progress),calc(100% - 12px));transform:translateX(-50%);width:25px;height:25px;border:3px solid var(--blue);background:#fff;border-radius:50%;pointer-events:none;display:grid;place-items:center;transition:left .16s ease-out}.battery-grip:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}.spark{position:absolute;color:var(--lime);pointer-events:none}.spark.one{width:21px;height:21px;left:1px;top:22px;transform:rotate(12deg)}.spark.two{width:12px;height:12px;right:0;bottom:17px}.battery-hint{color:#cbd3ff;font-size:10px;line-height:1.6;margin:0}.value-line{display:flex;align-items:baseline;justify-content:center;gap:4px;font-weight:850;color:var(--charge);letter-spacing:-3px;font-variant-numeric:tabular-nums;margin:15px 0 7px;transition:color .2s}.value-line output{font-size:60px;line-height:1}.percent{font-size:24px;letter-spacing:-1px}.status{font-size:15px;font-weight:750;margin:11px 0 0;letter-spacing:-.4px}.energy-description{font-size:11px;line-height:1.7;color:#dce1ff;white-space:normal;margin:7px 0 0;min-height:19px}.controls{position:relative;background:#fff;border-radius:28px 28px 0 0;margin-top:-24px;padding:24px 24px 0}.location{margin-bottom:21px}.location-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.step-heading{font-size:13px;font-weight:750;letter-spacing:-.3px;margin:0}.select-wrap{position:relative;min-width:133px}.select-wrap select{width:100%;height:41px;border:0;border-radius:11px;background:#f2f3f7;appearance:none;padding:0 30px 0 34px;font-size:12px;font-weight:700;color:var(--ink)}.select-wrap .pin{position:absolute;left:12px;top:13px;width:15px;height:15px;color:var(--blue);pointer-events:none}.chevron{position:absolute;right:12px;top:16px;width:10px;height:10px;pointer-events:none;color:#777b86}.companion{border:0;padding:0;margin:0 0 22px;min-width:0}.companion legend{padding:0;margin-bottom:12px}.choices{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:7px}.choice{position:relative}.choice input{position:absolute;width:1px;height:1px;opacity:0}.choice label{display:flex;align-items:center;justify-content:center;gap:6px;background:#f4f5f8;border:1px solid transparent;border-radius:12px;height:45px;font-size:12px;font-weight:650;cursor:pointer;color:#747884}.choice svg{width:16px;height:16px}.choice input:checked+label{background:#eef1ff;border-color:var(--blue);color:var(--blue);font-weight:800}.choice input:focus-visible+label{outline:3px solid var(--blue);outline-offset:3px}.primary{width:100%;height:54px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:14px;font-weight:750;display:flex;gap:12px;align-items:center;justify-content:center}.primary svg{width:18px;height:18px;color:var(--lime)}.primary:hover{background:#253fe2}.sample-notice{margin:12px 0 0;text-align:center;font-size:9px;color:#8a8d97;line-height:1.7}.results{margin:32px 24px 0;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:20px}.results[hidden]{display:none}.results-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.results h2{font-size:21px;letter-spacing:-.8px;line-height:1.3;margin:0}.count{display:grid;place-items:center;width:29px;height:29px;background:var(--lime);border-radius:50%;font-weight:800;font-size:15px}.result-context{font-size:10px;color:var(--muted);margin:0 0 18px;line-height:1.7}.cards{display:grid;gap:12px}.card{border:1px solid var(--line);border-radius:17px;background:#fff;padding:17px}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.category{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#6c7080}.card-index{color:var(--blue);font-size:10px;font-weight:800;margin-right:2px}.free-badge{background:var(--lime);font-size:12px;font-weight:850;padding:5px 8px;line-height:1;border-radius:6px}.place-row{display:flex;gap:11px;align-items:center;margin-bottom:14px}.place-icon{width:49px;height:55px;background:#eff2ff;border-radius:11px;display:grid;place-items:center;color:var(--blue);flex-shrink:0}.place-icon svg{width:29px;height:29px}.place-info{min-width:0}.sample-tag{font-size:9px;color:#8a8d97;display:block;margin-bottom:4px}.place-info h3{font-size:15px;line-height:1.45;letter-spacing:-.5px;margin:0;font-weight:750;word-break:keep-all}.details{display:grid;gap:7px;margin:0;font-size:10px;color:var(--muted);line-height:1.6}.detail{display:flex;align-items:flex-start;gap:7px}.detail svg{width:13px;height:13px;margin-top:1px}.detail dt{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.detail dd{margin:0;min-width:0}.reason{font-size:11px;line-height:1.7;margin:13px 0 14px;padding-top:12px;border-top:1px solid var(--line);word-break:keep-all;color:#585e6a}.reason strong{font-weight:750;color:var(--blue);margin-right:3px}.map-link{height:37px;border:0;background:#f3f5fa;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:11px;font-weight:700;color:#555d74}.map-link:hover{background:#e9edfb}.map-link svg{width:13px;height:13px}.refresh{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;background:#fff;border:1px solid #dfe3ee;border-radius:13px;margin-top:15px;font-size:12px;font-weight:700}.refresh svg{width:15px;height:15px}.map-note{font-size:9px;color:var(--muted);line-height:1.8;text-align:center;margin:13px 0 0}.footer{padding:27px 24px 23px;text-align:center;font-size:10px;line-height:1.7;color:#9397a1}.footer p{margin:0}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);width:max-content;max-width:calc(100% - 36px);background:var(--ink);border-radius:12px;color:#fff;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}.toast.visible{opacity:1;transform:translate(-50%,0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}@media(min-width:500px){body{padding:28px 0}.app{border-radius:24px;border:1px solid #dce0e8}}@media(max-width:350px){.header{padding-left:22px;padding-right:22px}.hero{padding-top:12px}h1{font-size:29px}.energy{padding:0 18px}.battery-control{height:110px}.battery-control:after{top:34px}.battery-bolt{top:29px}.controls{padding-left:20px;padding-right:20px}.results{margin-left:20px;margin-right:20px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+    .wallet{padding:0 0 20px;margin:0 0 19px;border-bottom:1px solid var(--line)}.wallet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.wallet-top output{font-size:25px;font-weight:850;color:var(--blue);letter-spacing:-1px;font-variant-numeric:tabular-nums}.budget-range{appearance:none;display:block;width:100%;height:28px;margin:0;cursor:ew-resize;background:transparent;--budget-progress:0%}.budget-range::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(to right,var(--blue) var(--budget-progress),#e9ecf5 var(--budget-progress))}.budget-range::-webkit-slider-thumb{appearance:none;background:var(--blue);width:21px;height:21px;border:3px solid #fff;border-radius:50%;margin-top:-8px;outline:1px solid var(--blue)}.budget-range::-moz-range-track{height:5px;background:#e9ecf5;border-radius:3px}.budget-range::-moz-range-progress{height:5px;background:var(--blue)}.budget-range::-moz-range-thumb{background:var(--blue);width:15px;height:15px;border:3px solid #fff;border-radius:50%;outline:1px solid var(--blue)}.budget-range:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}.budget-scale{display:flex;justify-content:space-between;font-size:9px;color:#9297a2;margin-top:4px}.budget-caption{font-size:10px;color:#747b8d;margin:10px 0 0}.paid-badge{background:#edf0ff;color:var(--blue);white-space:nowrap}.data-details{font-size:10px;line-height:1.8;color:#808591;margin-top:9px}.data-details summary{text-align:center;cursor:pointer;min-height:30px;padding:6px 0}.data-details ul{list-style:none;padding:0;margin:7px 0}.source-status{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-bottom:1px solid var(--line)}.source-status a,.card-source a{color:var(--blue)}.source-error{color:#b63d29}.data-details p{margin:8px 0}.retry-data{display:block;margin:9px auto 0;border:1px solid #dfe3ee;background:#fff;border-radius:9px;padding:9px 12px;font-size:11px;color:var(--blue)}.retry-data[hidden]{display:none}.result-feedback{font-size:11px;color:#71798c;line-height:1.8;background:#f4f6fb;padding:12px;border-radius:10px;white-space:pre-line;margin:0 0 15px}.card-source{font-size:9px;color:#777f90;line-height:1.8;margin-top:11px}.card-source summary{cursor:pointer;min-height:27px;padding:5px 0}.card-source p{margin:6px 0}.refresh:disabled{opacity:.5;cursor:wait}
+
+    .cash-scene{margin:2px 0 12px}.cash-art{height:130px;display:grid;place-items:center;overflow:hidden;background:#f7f9ff;border-radius:16px}.cash-art svg{height:130px;width:260px;max-width:100%}.cash-composition{text-align:center;font-size:10px;color:#8b92a4;margin:7px 0 0;min-height:16px;line-height:1.6}.location-row{flex-direction:column;align-items:stretch;gap:12px}.region-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px}.region-selects .select-wrap{min-width:0}.region-selects .select-wrap:last-child select{padding-left:12px}.select-wrap select:disabled{cursor:default;color:#9ca2af}.exhibition-panel{margin:0 0 15px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.exhibition-kicker{font-size:10px;font-weight:750;color:var(--blue);margin-bottom:9px}.exhibition-image-frame{min-height:100px;background:#f2f4fa;border-radius:10px;overflow:hidden;display:grid;place-items:center}.exhibition-image{display:block;width:100%;height:195px;object-fit:contain}.exhibition-image[hidden]{display:none}.image-unavailable{font-size:11px;color:#828a9b;padding:22px 14px;text-align:center}.exhibition-title{font-size:15px;letter-spacing:-.4px;line-height:1.5;margin:12px 0 5px;word-break:keep-all}.exhibition-dates{font-size:10px;color:var(--blue);margin:0 0 7px}.exhibition-description{font-size:11px;color:#737b8e;line-height:1.8;margin:0 0 8px;word-break:keep-all}.exhibition-price{font-size:10px;font-weight:700;line-height:1.8;color:#535d75;margin:0 0 8px}.exhibition-link{display:inline-block;font-size:10px;color:var(--blue);text-decoration:none;padding:5px 0}.exhibition-credit{display:block;color:#9ba1ae;font-size:9px;line-height:1.7;margin-top:3px;text-decoration:none}.exhibition-unavailable{font-size:10px;color:#8a91a0;line-height:1.8;margin:0 0 3px}
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-solo" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 21v-3a7 7 0 0 1 14 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-together" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2 21v-4a6 6 0 0 1 12 0v4M16 4a3 3 0 1 1 0 6m1 3a5 5 0 0 1 5 5v3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-any" viewBox="0 0 24 24"><path d="M5 6h3c4 0 4 12 8 12h4m-4-4 4 4-4 4M5 18h3c1 0 2-1 3-3m2-6c1-2 2-3 3-3h4m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="m24 0 4 14L40 6l-6 14 14 4-14 4 6 14-12-8-4 14-4-14-14 8 8-14L0 24l14-4L6 6l14 8Z" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 32 48"><path d="M19 1 3 27h12l-2 20 17-29H18Z" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-6v6h6M4 13a8 8 0 0 0 14 5l3-3m0 6v-6h-6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 48 48"><path d="M24 4 11 21h6L8 33h32L31 21h6ZM24 33v11M16 44h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 12C18 7 10 7 5 8v28c7-1 13 0 19 5 6-5 12-6 19-5V8c-5-1-13-1-19 4Zm0 0v29M11 16l7 1m-7 7 7 1m12-8 7-1m-7 9 7-1" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-art" viewBox="0 0 48 48"><path d="M6 6h36v36H6Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="17" cy="17" r="4" fill="currentColor"/><path d="m9 36 10-11 7 7 8-13 8 14" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-event" viewBox="0 0 48 48"><path d="M6 10h36v32H6ZM6 20h36M15 5v11M33 5v11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m25 24 2 5 6 1-5 4 1 6-5-3-5 3 1-6-4-4 6-1Z" fill="currentColor"/></symbol>
+    <symbol id="i-music" viewBox="0 0 48 48"><path d="M20 34V10l22-5v24M20 17l22-5" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="13" cy="36" rx="7" ry="5" fill="currentColor"/><ellipse cx="35" cy="31" rx="7" ry="5" fill="currentColor"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6m0-11v2" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+  <div class="app">
+    <main>
+      <div class="charge-stage">
+        <header class="header">
+          <div class="brand"><svg class="brand-mark" viewBox="0 0 28 34" aria-hidden="true"><path d="M9 0h10v4h7v30H2V4h7Z"/><path d="m16 7-9 12h6l-1 10 9-14h-6Z" fill="#304ffe"/></svg><span>SOCIAL<br>BATTERY</span></div>
+          <span class="header-note">내 예산으로 충전</span>
+        </header>
+        <section class="hero" aria-labelledby="title"><h1 id="title">오늘의 나는,<br>몇 %인가요?</h1><p>지금 에너지에 맞춰 가볍게 즐겨요.</p></section>
+        <section class="energy" aria-label="사회적 에너지 설정">
+          <div class="battery-scene">
+            <svg class="spark one" aria-hidden="true"><use href="#i-star"/></svg><svg class="spark two" aria-hidden="true"><use href="#i-star"/></svg>
+            <div class="battery-control" id="battery-control">
+              <div class="battery-frame" aria-hidden="true"><div class="battery-interior"><div class="battery-fill" id="battery-fill"></div><div class="battery-grid"></div></div></div>
+              <svg class="battery-bolt" aria-hidden="true"><use href="#i-bolt"/></svg><span class="battery-grip" aria-hidden="true"></span>
+              <input id="battery-range" type="range" min="0" max="100" value="45" step="1" aria-label="사회적 에너지" aria-orientation="horizontal" aria-describedby="battery-tip">
+            </div>
+          </div>
+          <p class="battery-hint" id="battery-tip">배터리를 좌우로 밀어 조절해요</p>
+          <div class="value-line"><output id="energy-value" for="battery-range">45</output><span class="percent">%</span></div>
+          <p class="status" id="energy-status">가볍게 영감 충전</p><p class="energy-description" id="energy-description">새로운 장면이 필요한 날. 조용히 취향을 발견해요.</p>
+        </section>
+      </div>
+      <div class="controls">
+        <section class="wallet" aria-labelledby="wallet-label"><div class="wallet-top"><label class="step-heading" id="wallet-label" for="budget-range">지갑 사정은 어때요?</label><output id="budget-value" for="budget-range">0원</output></div><div class="cash-scene"><div class="cash-art" id="cash-art" role="img" aria-label="0원, 비어 있는 지갑"></div><p class="cash-composition" id="cash-composition">지갑은 가볍게, 재미는 가득하게</p></div><input class="budget-range" id="budget-range" type="range" min="0" max="20000" step="1000" value="0" aria-label="1인당 최대 예산" aria-describedby="budget-caption"><div class="budget-scale"><span>0원</span><span>10,000원</span><span>20,000원</span></div><p id="budget-caption" class="budget-caption">오늘은 무료로 즐길래요</p></section>
+        <section class="location" aria-labelledby="location-label"><div class="location-row"><h2 class="step-heading" id="location-label">어디서 충전할까요?</h2><div class="region-selects"><div class="select-wrap"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg><label class="sr-only" for="province">시·도 선택</label><select id="province" aria-describedby="data-notice"><option value="">전국</option></select><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></div><div class="select-wrap"><label class="sr-only" for="district">시·군·구 선택</label><select id="district" disabled><option value="">시·군·구</option></select><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></div></div></div></section>
+        <fieldset class="companion"><legend class="step-heading">누구와 갈까요?</legend><div class="choices"><div class="choice"><input type="radio" name="companion" id="solo" value="solo" checked><label for="solo"><svg aria-hidden="true"><use href="#i-solo"/></svg>혼자</label></div><div class="choice"><input type="radio" name="companion" id="together" value="together"><label for="together"><svg aria-hidden="true"><use href="#i-together"/></svg>함께</label></div><div class="choice"><input type="radio" name="companion" id="any" value="any"><label for="any"><svg aria-hidden="true"><use href="#i-any"/></svg>상관없음</label></div></div></fieldset>
+        <button class="primary" id="recommend" type="button"><span>내 예산으로 활동 찾기</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="sample-notice" id="data-notice" role="status" aria-live="polite">공공데이터 연결 준비 중</p>
+        <button id="retry-data" class="retry-data" type="button" hidden>실패한 데이터 다시 연결</button>
+        <details class="data-details"><summary>데이터 출처·연결 상태</summary><ul id="source-status-list"></ul><p>1인 기본 이용료 기준이며 교통·주차·식음료는 포함하지 않아요. 요금이 불명확하거나 조건부 무료인 항목은 제외합니다.</p><p>도서관 원자료에는 요금 필드가 없어 국공립임을 식별할 수 있는 공공도서관의 일반 자료열람으로 제한합니다. <a href="https://www.law.go.kr/법령/도서관법시행령/제34조" target="_blank" rel="noopener noreferrer">열람 이용 범위 근거</a></p><p>기존 시설 API 5개는 JSON으로 조회합니다. 현재 전시·이미지는 문화포털의 XML API에서 읽고, 장소·지역·진행 기간·관람료를 확인해 연결합니다.</p></details>
+      </div>
+      <section class="results" id="results" aria-labelledby="results-title" hidden><div class="results-heading"><h2 id="results-title">오늘의 충전 플랜</h2><span class="count" aria-label="추천 활동 0개">0</span></div><p class="result-context" id="result-context"></p><p class="result-feedback" id="result-feedback" role="status" hidden></p><div class="cards" id="cards"></div><button class="refresh" id="refresh" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg>다른 활동 추천받기</button><p class="map-note">공공데이터 원자료의 요금·기간 기준으로 추천해요.<br>지도에서는 실제 장소명과 주소를 검색해요.</p></section>
+    </main>
+    <footer class="footer"><p>돈은 아끼고, 에너지는 채우고.</p></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="result-announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p style="padding:20px;text-align:center">이 앱을 이용하려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+  <script>
+    'use strict';
+    // Region labels come from the actual records. Aliases normalize address spellings only.
+    const PROVINCE_ALIASES={
+      '서울특별시':'서울특별시','서울시':'서울특별시','서울':'서울특별시',
+      '부산광역시':'부산광역시','부산시':'부산광역시','부산':'부산광역시',
+      '대구광역시':'대구광역시','대구시':'대구광역시','대구':'대구광역시',
+      '인천광역시':'인천광역시','인천시':'인천광역시','인천':'인천광역시',
+      '광주광역시':'광주광역시','광주시':'광주광역시','광주':'광주광역시',
+      '대전광역시':'대전광역시','대전시':'대전광역시','대전':'대전광역시',
+      '울산광역시':'울산광역시','울산시':'울산광역시','울산':'울산광역시',
+      '세종특별자치시':'세종특별자치시','세종특별시':'세종특별자치시','세종시':'세종특별자치시','세종':'세종특별자치시',
+      '경기도':'경기도','경기':'경기도','강원특별자치도':'강원특별자치도','강원도':'강원특별자치도','강원':'강원특별자치도',
+      '충청북도':'충청북도','충북':'충청북도','충청남도':'충청남도','충남':'충청남도',
+      '전북특별자치도':'전북특별자치도','전라북도':'전북특별자치도','전북':'전북특별자치도',
+      '전라남도':'전라남도','전남':'전라남도','경상북도':'경상북도','경북':'경상북도','경상남도':'경상남도','경남':'경상남도',
+      '제주특별자치도':'제주특별자치도','제주도':'제주특별자치도','제주':'제주특별자치도',
+      '전남광주통합특별시':'전남광주통합특별시'
+    };
+    const REGION_PREFIXES=Object.keys(PROVINCE_ALIASES).sort((a,b)=>b.length-a.length);
+    const REGION_INDEX=new Map();
+    function parseLocation(address){
+      address=String(address||'').trim();
+      const prefix=REGION_PREFIXES.find(value=>address.startsWith(value)&&(value.length>=4||/\s/.test(address[value.length]||'')));
+      if(!prefix)return null;
+      const province=PROVINCE_ALIASES[prefix],rest=address.slice(prefix.length).trim();
+      const match=rest.match(/^([가-힣0-9]+?(?:시|군|구))(?=\s|[가-힣]|$)/);
+      let district=match?match[1]:'';
+      if(district.endsWith('시')){
+        const sub=rest.slice(district.length).trim().match(/^([가-힣0-9]+?구)(?=\s|[가-힣]|$)/);
+        if(sub)district+=` ${sub[1]}`;
+      }
+      return {province,district,address};
+    }
+    function registerRegions(locations){
+      for(const location of locations){if(!location)continue;if(!REGION_INDEX.has(location.province))REGION_INDEX.set(location.province,new Set());if(location.district)REGION_INDEX.get(location.province).add(location.district);}
+    }
+
+    const ENERGY_LEVELS = [
+      { max:20, status:'절전 모드, 쉬어도 괜찮아', description:'아무것도 안 해도 괜찮아요.\n가까운 공원에서 잠깐 숨을 골라요.', color:'#ffb893', plan:'공원에서 느리게 쉬기' },
+      { max:40, status:'느린 속도로 다시 충전', description:'발걸음도, 마음도 천천히.\n산책과 책으로 여유를 채워요.', color:'#ffe477', plan:'산책과 책으로 충전하기' },
+      { max:60, status:'가볍게 영감 충전', description:'새로운 장면이 필요한 날.\n조용히 취향을 발견해요.', color:'#d7ff3f', plan:'예술과 이야기 만나기' },
+      { max:80, status:'바깥 공기가 당기는 날', description:'새로운 만남도 조금은 좋아요.\n전시와 문화행사에 들러봐요.', color:'#8ff4ce', plan:'동네 문화 속으로 한 걸음' },
+      { max:100, status:'완충! 오늘은 세상 속으로', description:'좋은 에너지를 나눠볼까요?\n공연과 축제로 하루를 채워요.', color:'#9ee9ff', plan:'공연과 축제로 신나게' }
+    ];
+    /* Public-data adapters. This static, single-file app calls the official APIs directly.
+       The key is necessarily visible to anyone who can read this HTML or its requests.
+       Keep provider requests/JSON field names separate: parks/libraries accept UPPER_SNAKE_CASE
+       filters, but their verified JSON responses use camelCase. All pages are read before use.
+       No bundled records or sample fallback are used. */
+    const API_CONFIG = Object.freeze({
+      serviceKey:'9483d36788f0bf5b5c6742c5a3eb93ab555fd721caeb5fa50b46b813872fb089',
+      pageSize:1000,cacheMs:15*60*1000,timeoutMs:25000,
+      sources:{
+        parks:{label:'전국도시공원정보표준데이터',path:'tn_pubr_public_cty_park_info_api',document:'15012890'},
+        libraries:{label:'전국도서관표준데이터',path:'tn_pubr_public_lbrry_api',document:'15013109'},
+        museums:{label:'전국박물관미술관정보표준데이터',path:'tn_pubr_public_museum_artgr_info_api',document:'15017323'},
+        events:{label:'전국공연행사정보표준데이터',path:'tn_pubr_public_pblprfr_event_info_api',document:'15013106'},
+        facilities:{label:'전국공공시설개방정보표준데이터',path:'tn_pubr_public_pblfclt_opn_info_api',document:'15013117'}
+      }
+    });
+    const sourceStates = new Map(Object.keys(API_CONFIG.sources).map(id=>[id,{status:'idle',page:0,pages:0,rows:[],loadedAt:0,locationCount:0}]));
+    const text = value => value===null||value===undefined?'':String(value).trim();
+    const compact = value => text(value).replace(/\s+/g,'');
+    const isZero = value => /^(?:0+(?:\.0+)?)(?:원)?$/.test(compact(value).replace(/,/g,''));
+    const isExplicitFree = value => /^(무료|전액무료|전석무료|관람무료|입장무료|관람료무료|입장료무료|이용료무료|이용무료|0원|0)$/.test(compact(value));
+    const noFeeConflict = value => !text(value)||isZero(value)||isExplicitFree(value);
+    const numericFee = value => /^(\d[\d,]*)(?:원)?$/.test(compact(value))?Number(compact(value).replace(/원|,/g,'')):null;
+    function eventFee(row){
+      if((isExplicitFree(row.chrgeInfo)||isExplicitFree(row.admfee))&&noFeeConflict(row.chrgeInfo)&&noFeeConflict(row.admfee))return 0;
+      if(compact(row.chrgeInfo)!=='유료')return null;
+      const fee=compact(row.admfee),single=fee.match(/^(?:전석|일반|성인|어른|관람료|입장료|체험비|참가비|1인)?[:：]?(\d[\d,]*)(?:원)?$/);
+      if(single)return Number(single[1].replace(/,/g,''))||null;
+      // A clearly labelled adult price is eligible, regardless of cheaper child/discount rates.
+      const adult=fee.match(/(?:성인|어른)[:：]?(\d[\d,]*)(?:원)?/);
+      if(adult&&!/개인\/단체|개인·단체|부터|~|상이|별도|최저/.test(fee))return Number(adult[1].replace(/,/g,''))||null;
+      return null;
+    }
+    const normalizeName = value => compact(value).replace(/\([^)]*\)/g,'').replace(/[^가-힣a-zA-Z0-9]/g,'').toLowerCase();
+    const koreaDateFormatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+    function seoulToday(now=new Date()) {return koreaDateFormatter.format(now);}
+    function validDate(value) {
+      const match=text(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return '';
+      const date=new Date(`${value}T00:00:00+09:00`);
+      return Number.isFinite(date.getTime())&&seoulToday(date)===value?value:'';
+    }
+    function getLocation(row){return [row.rdnmadr,row.lnmadr].map(parseLocation).find(Boolean)||null;}
+    function timeRange(start,end){
+      if(!/^\d{2}:\d{2}$/.test(text(start))||!/^\d{2}:\d{2}$/.test(text(end)))return '시간 미제공';
+      if(start==='00:00'&&end==='00:00')return '미운영';
+      return `${start}–${end}`;
+    }
+    function facilityHours(row,kind){
+      const weekday=timeRange(row.weekdayOperOpenHhmm,row.weekdayOperColseHhmm);
+      const weekend=kind==='facilities'?timeRange(row.wkendOperOpenHhmm,row.wkendOperCloseHhmm):timeRange(row.holidayOperOpenHhmm,row.holidayCloseOpenHhmm);
+      const saturday=kind==='libraries'?` · 토 ${timeRange(row.satOperOperOpenHhmm,row.satOperCloseHhmm)}`:'';
+      const closed=text(row.rstdeInfo||row.rstde||row.closeDay);
+      return `평일 ${weekday}${saturday} · ${kind==='facilities'?'주말':'공휴일'} ${weekend}${closed?` · 휴관 ${closed.replace(/\+/g,', ')}`:''}`;
+    }
+    function normalizeRecord(kind,row){
+      const location=getLocation(row);if(!location)return null;
+      const source=API_CONFIG.sources[kind];
+      const base={...location,sourceId:kind,sourceLabel:source.label,sourceUrl:`https://www.data.go.kr/data/${source.document}/standard.do`,provider:text(row.insttNm||row.institutionNm||row.operInstitutionNm)||'제공기관 미기재',referenceDate:validDate(text(row.referenceDate))||'미제공',price:0,isSample:false,homepage:text(row.homepageUrl),phone:text(row.operPhoneNumber||row.phoneNumber)};
+      let record;
+      if(kind==='parks'){
+        const name=text(row.parkNm);if(!name||/유료|입장료/.test(name))return null;
+        record={name,venue:name,tiers:[0,1],category:'공원 산책·휴식',icon:'tree',hours:'운영시간 미제공 · 현장 안내 확인',feeEvidence:'일반 산책·휴식 공간 · 유료 시설 이용 제외',reason:'가까운 공원의 산책·휴식 공간에서 내 속도로 잠시 쉬어가요.',note:'주차·시설 대관·체험 프로그램은 추천 범위에 포함하지 않아요.'};
+      }else if(kind==='libraries'){
+        // The standard has no fee field. Limit eligibility to identifiable public libraries,
+        // and only ordinary reading. Private/ambiguous ownership and special rooms are excluded.
+        const name=text(row.lbrryNm),operator=text(row.operInstitutionNm);
+        if(row.lbrrySe!=='공공도서관'||!name)return null;
+        if(!/국립|도립|시립|군립|구립|교육청/.test(name)&&!/교육청|교육지원청|특별시|광역시|특별자치|[시군구]청|문화재단|시설관리공단|도시관리공단|구립도서관/.test(operator)&&! /^[가-힣]+(?:시|군|구)$/.test(operator))return null;
+        record={name,venue:name,tiers:[1],category:'공공도서관 자료열람',icon:'book',hours:facilityHours(row,kind),feeEvidence:'국공립 공공도서관 일반 자료열람',reason:'조용히 책을 읽으며 에너지를 천천히 채우기 좋은 활동이에요.',note:'일반 자료열람을 추천해요. 복사·유료 강좌·개인실 대관은 포함하지 않아요.'};
+      }else if(kind==='museums'){
+        const name=text(row.fcltyNm),extra=text(row.etcChrgeInfo);
+        const reservationOnly=/^(단체관람시사전예약|예약제므로미리연락|사전예약|예약필수)$/.test(compact(extra));
+        const price=numericFee(row.adultChrge);
+        if(!name||price===null||(!noFeeConflict(extra)&&!reservationOnly))return null;
+        record={name,venue:name,price,tiers:[2,3],category:/(미술관)/.test(name)?'미술관 관람':'박물관 관람',icon:'art',hours:facilityHours(row,kind),feeEvidence:`어른관람료 ${price.toLocaleString('ko-KR')}원${extra?` · 기타 ${extra}`:''}`,reason:'성인 관람료가 명시된 공간에서 새로운 시선과 이야기를 만나봐요.',note:reservationOnly?extra:'등록된 기본 관람을 추천해요. 별도 체험·특별 프로그램은 포함하지 않아요.'};
+      }else if(kind==='events'){
+        const name=text(row.eventNm),start=validDate(text(row.eventStartDate)),end=validDate(text(row.eventEndDate));
+        if(!name||!start||!end||end<start)return null;
+        const price=eventFee(row);if(price===null)return null;
+        if(/유료|부분\s*무료|일부\s*무료|조건부|회원만|주민만|관내.*무료|재료비|체험비|구매|추가\s*요금|별도\s*요금/.test([row.atpn,row.dscntInfo,row.eventCo].map(text).join(' ')))return null;
+        record={name,venue:text(row.opar)||name,price,tiers:[3,4],category:/전시/.test(name)?'전시 관람':/축제|페스티벌/.test(name)?'문화행사':/공연|콘서트|음악|국악|연주/.test(name)?'공연 관람':'문화행사',icon:/전시/.test(name)?'art':'music',startDate:start,endDate:end,endTime:text(row.eventEndTime),hours:`${start} ~ ${end} · ${timeRange(row.eventStartTime,row.eventEndTime)}`,feeEvidence:`요금정보 ${text(row.chrgeInfo)||'미기재'} · 관람요금 ${text(row.admfee)||'별도 금액 미기재'}`,reason:'요금이 명시되고 종료되지 않은 문화행사에서 새로운 장면을 즐겨봐요.',note:[text(row.opar)&&`장소 ${text(row.opar)}`,text(row.entncAge)&&`입장 연령 ${text(row.entncAge)}`,text(row.advantkInfo)&&`예매 ${text(row.advantkInfo)}`,text(row.atpn),'기간 내 실제 진행일과 예약 여부는 주최기관에서 확인해주세요.'].filter(Boolean).join(' · ')};
+      }else if(kind==='facilities'){
+        const name=text(row.openFcltyNm),type=text(row.openFcltyType);
+        if(!name||row.pchrgUseYn!=='N'||!noFeeConflict(row.rntfee)||!noFeeConflict(row.excessRntfee))return null;
+        if(!['다목적실','전시실','강당'].includes(type))return null;
+        if(/유료|주민만|관내.*한정|회원만|재료비|체험비|구매|별도\s*요금/.test([row.sbscrptnMthSe,row.etcFclty].map(text).join(' ')))return null;
+        record={name,venue:text(row.openLcNm)||name,tiers:type==='전시실'?[3]:[3,4],category:'무료 문화공간 이용',icon:'event',hours:facilityHours(row,kind),feeEvidence:'유료사용여부 N · 등록 사용료에 유료 항목 없음',reason:'무료 개방으로 등록된 공간에서 함께할 여가 시간을 계획해봐요.',note:`공간 이용 정보이며 진행 중인 공연·체험을 뜻하지 않아요. ${text(row.sbscrptnMthSe)?`신청 방법 ${text(row.sbscrptnMthSe)}. `:''}예약 가능 여부와 이용 대상을 운영기관에 확인해주세요.`};
+      }
+      if(!record)return null;
+      return {...base,...record,id:`${kind}:${normalizeName(record.name)}:${normalizeName(location.address)}`};
+    }
+    function museumCatalogRecord(row){
+      const location=getLocation(row),name=text(row.fcltyNm);if(!location||!name)return null;
+      return {...location,name,venue:name,id:`museums:${normalizeName(name)}:${normalizeName(location.address)}`,sourceId:'museums',sourceLabel:API_CONFIG.sources.museums.label,sourceUrl:'https://www.data.go.kr/data/15017323/standard.do',provider:text(row.insttNm||row.institutionNm)||'제공기관 미기재',referenceDate:validDate(text(row.referenceDate))||'미제공',homepage:text(row.homepageUrl),phone:text(row.operPhoneNumber||row.phoneNumber),price:null,exhibitionOnly:true,tiers:[2,3],category:/미술관/.test(name)?'미술관 관람':'박물관 관람',icon:'art',hours:facilityHours(row,'museums'),feeEvidence:'',reason:'',note:'연결한 현재 전시의 관람료 기준이에요. 다른 전시·체험의 요금은 포함하지 않아요.'};
+    }
+    function isActive(record,now=new Date()){
+      if(!record.endDate)return true;
+      const today=seoulToday(now);if(record.endDate<today)return false;
+      if(record.endDate===today&&/^\d{2}:\d{2}$/.test(record.endTime)&&record.endTime!=='00:00')return now.getTime()<=new Date(`${record.endDate}T${record.endTime}:00+09:00`).getTime();
+      return true;
+    }
+    function deduplicate(records){
+      const names=new Set(),addresses=new Set();return [...records].sort((a,b)=>b.referenceDate.localeCompare(a.referenceDate)).filter(record=>{
+        const nameKey=`${record.province}:${record.district}:${normalizeName(record.venue)}`,addressKey=normalizeName(record.address);
+        if(names.has(nameKey)||addresses.has(addressKey))return false;names.add(nameKey);addresses.add(addressKey);return true;
+      });
+    }
+    function decodeKeyOnce(key){try{return decodeURIComponent(text(key));}catch{return text(key);}}
+    function buildApiUrl(id,page){const source=API_CONFIG.sources[id];const url=new URL(`https://api.data.go.kr/openapi/${source.path}`);url.search=new URLSearchParams({serviceKey:decodeKeyOnce(API_CONFIG.serviceKey),pageNo:String(page),numOfRows:String(API_CONFIG.pageSize),type:'json',...source.params});return url;}
+    const API_ERROR_MESSAGES={'01':'제공기관 애플리케이션 오류','02':'제공기관 데이터베이스 오류','05':'제공기관 응답 시간 초과','10':'요청 변수 오류','11':'필수 요청 변수 누락','12':'API 서비스 없음 또는 폐기','20':'이 API에 대한 접근 권한 없음','21':'인증키 일시 사용 중지','22':'API 일일 호출 한도 초과','30':'등록되지 않은 인증키 또는 승인 미반영','31':'인증키 기한 만료','32':'허용되지 않은 호출 IP','33':'서명되지 않은 호출'};
+    function apiError(code,message){return new Error(`API ${code} · ${API_ERROR_MESSAGES[code]||text(message).replace(/[^가-힣a-zA-Z0-9 _.-]/g,'').slice(0,160)||'제공기관 오류'}`);}
+    let networkActive=0;const networkQueue=[];
+    async function inNetworkQueue(task){if(networkActive>=4)await new Promise(resolve=>networkQueue.push(resolve));networkActive++;try{return await task();}finally{networkActive--;networkQueue.shift()?.();}}
+    async function fetchPage(id,page){
+      return inNetworkQueue(async()=>{
+        for(let attempt=0;attempt<2;attempt++){
+          const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),API_CONFIG.timeoutMs);
+          try{
+            const response=await fetch(buildApiUrl(id,page),{signal:controller.signal,credentials:'omit',headers:{Accept:'application/json'}});
+            if(!response.ok){if(response.status>=500&&attempt===0)continue;throw new Error(`HTTP ${response.status} · 공공데이터 서버 응답 오류`);}
+            const bodyText=await response.text();let payload;
+            try{payload=JSON.parse(bodyText);}catch{
+              const code=bodyText.match(/<(?:returnReasonCode|resultCode)>([^<]+)</)?.[1];
+              const message=bodyText.match(/<(?:returnAuthMsg|errMsg|resultMsg)>([^<]+)</)?.[1];
+              if(code||message)throw apiError(code||'인증',message);
+              throw new Error('JSON이 아닌 응답 · 제공기관 게이트웨이 또는 서비스 장애');
+            }
+            const root=payload.response||payload,code=text(root.header?.resultCode);
+            if(code==='03')return {items:[],total:0,page};
+            if(!['00','0'].includes(code))throw apiError(code||'미제공',root.header?.resultMsg);
+            if(!root.body||!Number.isFinite(Number(root.body.totalCount)))throw new Error('응답 구조 변경 · body.totalCount를 확인할 수 없음');
+            let items=root.body.items?.item??root.body.items??[];
+            if(!Array.isArray(items))items=items&&typeof items==='object'&&Object.keys(items).length?[items]:[];
+            const total=Number(root.body.totalCount);
+            if(total>0&&!items.length)throw new Error(`응답 구조 또는 페이지 오류 · ${page}페이지 자료 누락`);
+            return {items,total,page:Number(root.body.pageNo??page)};
+          }catch(error){
+            if(error.name==='AbortError'){if(attempt===0)continue;throw new Error(`연결 시간 초과 · ${API_CONFIG.timeoutMs/1000}초 동안 응답 없음`);}
+            if(error instanceof TypeError){if(attempt===0)continue;throw new Error('브라우저가 응답을 읽지 못함 · 네트워크·DNS·CORS 허용 여부를 확인해주세요. 이 오류만으로 CORS 차단을 확정할 수는 없어요.');}
+            throw error;
+          }finally{clearTimeout(timer);}
+        }
+      });
+    }
+    function notifyDataStatus(){if(typeof renderDataStatus==='function')renderDataStatus();}
+    async function loadSource(id){
+      const status=sourceStates.get(id),now=Date.now();
+      if(status.status==='ready'&&now-status.loadedAt<API_CONFIG.cacheMs)return status.rows;
+      if(status.promise)return status.promise;
+      if(status.status==='error')throw status.error;
+      try{
+        const saved=JSON.parse(sessionStorage.getItem(`social-battery-national-v1-${id}`)||'null');
+        if(saved&&now-saved.loadedAt<API_CONFIG.cacheMs&&now>=saved.loadedAt&&Array.isArray(saved.rows)){
+          Object.assign(status,saved,{status:'ready',cached:true});registerRegions(saved.regions||saved.rows);notifyDataStatus();return status.rows;
+        }
+      }catch{}
+      Object.assign(status,{status:'loading',page:0,pages:0,cached:false});notifyDataStatus();
+      status.promise=(async()=>{
+        try{
+          const first=await fetchPage(id,1);const pages=Math.ceil(first.total/API_CONFIG.pageSize);
+          status.pages=Math.max(1,pages);status.page=1;notifyDataStatus();
+          const all=first.items.filter(row=>getLocation(row));let downloaded=first.items.length;
+          for(let start=2;start<=pages;start+=3){
+            const batch=await Promise.all(Array.from({length:Math.min(3,pages-start+1)},(_,offset)=>fetchPage(id,start+offset)));
+            for(const body of batch){if(body.total!==first.total)throw new Error('조회 중 원자료 건수가 변경됨 · 다시 연결해주세요.');all.push(...body.items.filter(row=>getLocation(row)));downloaded+=body.items.length;status.page++;}notifyDataStatus();
+          }
+          if(downloaded!==first.total)throw new Error(`전체 페이지 검증 실패 · ${downloaded}/${first.total}건 수신`);
+          const locations=all.map(getLocation).filter(Boolean);registerRegions(locations);const regions=[...new Map(locations.map(location=>[`${location.province}|${location.district}`,{province:location.province,district:location.district}])).values()];
+          const normalized=all.map(row=>normalizeRecord(id,row)).filter(Boolean),rows=deduplicate(normalized),catalog=id==='museums'?deduplicate(all.map(museumCatalogRecord).filter(Boolean)):[];
+          Object.assign(status,{status:'ready',rows,regions,catalog,loadedAt:Date.now(),locationCount:all.length,rawTotal:first.total,eligibleCount:rows.length,error:null});
+          try{sessionStorage.setItem(`social-battery-national-v1-${id}`,JSON.stringify({loadedAt:status.loadedAt,rows,regions,catalog,locationCount:all.length,rawTotal:first.total,eligibleCount:rows.length}));}catch{}
+          return rows;
+        }catch(error){Object.assign(status,{status:'error',error,rows:[]});throw error;}
+        finally{status.promise=null;notifyDataStatus();}
+      })();
+      return status.promise;
+    }
+    function sourcesForTier(tier){return [['parks'],['libraries','parks'],['museums'],['events','museums','facilities'],['events','facilities']][tier];}
+    const ActivityRepository={
+      async list({province,district,tier,companion,budget=0}){
+        const ids=sourcesForTier(tier),results=await Promise.allSettled(ids.map(id=>loadSource(id)));
+        const failures=results.flatMap((result,index)=>result.status==='rejected'?[{id:ids[index],label:API_CONFIG.sources[ids[index]].label,message:result.reason.message}]:[]);
+        const eligible=deduplicate(results.flatMap(result=>result.status==='fulfilled'?result.value:[]).filter(record=>Number.isFinite(record.price)&&record.price>=0&&record.price<=budget&&record.tiers.includes(tier)&&isActive(record)&&(companion!=='solo'||record.sourceId!=='facilities')));
+        let enriched=eligible;
+        if(tier===2||tier===3){
+          try{
+            const exhibitions=await loadExhibitionList();
+            enriched=eligible.map(record=>record.sourceId==='museums'?{...record,exhibitionCandidates:exhibitions.filter(exhibition=>matchesExhibition(record,exhibition))}:record);
+            // Metadata has no ticket price. These catalog entries must be validated against
+            // a current exhibition detail before any card can be displayed.
+            const eligibleIds=new Set(enriched.map(record=>record.id));
+            const catalog=(sourceStates.get('museums').catalog||[]).filter(record=>!eligibleIds.has(record.id)).map(record=>({...record,exhibitionCandidates:exhibitions.filter(exhibition=>matchesExhibition(record,exhibition))})).filter(record=>record.exhibitionCandidates.length);
+            enriched=deduplicate([...enriched,...catalog]);
+          }
+          catch(error){failures.push({id:'exhibitions',label:EXHIBITION_SOURCE.label,message:error.message});}
+        }
+        return {items:enriched,failures,ids,province,district};
+      },
+      retryFailed(){for(const status of sourceStates.values())if(status.status==='error')Object.assign(status,{status:'idle',error:null});retryExhibitions();}
+    };
+
+
+    /* Supplemental exhibition service. The provider officially supplies XML, so use the
+       browser's built-in XML parser. The five facility APIs continue to request JSON. */
+    const EXHIBITION_SOURCE={label:'문화포털 현재 전시정보',url:'https://www.data.go.kr/data/15138937/openapi.do'};
+    const exhibitionState={status:'idle',rows:[],loadedAt:0,error:null,promise:null};
+    const exhibitionDetails=new Map();
+    let cultureSequence=Promise.resolve(),lastCultureRequestAt=0;
+    function queueCulture(task){
+      const result=cultureSequence.then(async()=>{const gap=Math.max(0,900-(Date.now()-lastCultureRequestAt));if(gap)await new Promise(resolve=>setTimeout(resolve,gap));lastCultureRequestAt=Date.now();return task();});
+      cultureSequence=result.catch(()=>{});return result;
+    }
+    function decodeCultureText(value){
+      let result=text(value);const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
+      for(let pass=0;pass<2;pass++)result=result.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,(match,code)=>{if(code[0]==='#'){const point=code[1].toLowerCase()==='x'?parseInt(code.slice(2),16):parseInt(code.slice(1),10);return point>=0&&point<=0x10ffff?String.fromCodePoint(point):'';}return entities[code.toLowerCase()]||match;});
+      return result;
+    }
+    function cultureDate(value){const raw=text(value).replace(/\D/g,'');return raw.length===8?validDate(`${raw.slice(0,4)}-${raw.slice(4,6)}-${raw.slice(6,8)}`):'';}
+    function externalUrl(value,{image=false}={}){
+      try{const url=new URL(text(value).startsWith('//')?`https:${text(value)}`:text(value));if(!['https:','http:'].includes(url.protocol)||url.username||url.password)return '';
+        if(url.protocol==='http:'&&/(^|\.)culture\.go\.kr$/.test(url.hostname))url.protocol='https:';
+        if(image&&url.protocol!=='https:')return '';
+        return url.href;
+      }catch{return '';}
+    }
+    function exhibitionIsCurrent(exhibition,now=new Date()){const today=seoulToday(now);return !!exhibition.startDate&&!!exhibition.endDate&&exhibition.startDate<=today&&exhibition.endDate>=today;}
+    function normalizeExhibition(row){
+      const seq=text(row.seq),title=decodeCultureText(row.title),place=decodeCultureText(row.place),startDate=cultureDate(row.startDate),endDate=cultureDate(row.endDate);
+      if(!/^\d+$/.test(seq)||!title||!place||!startDate||!endDate||endDate<startDate||/온라인|취소/.test(title)||row.realmName!=='전시')return null;
+      const province=PROVINCE_ALIASES[text(row.area)]||'',district=text(row.sigungu);
+      const description=decodeCultureText(row.contents1).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+      return {seq,title,place,startDate,endDate,province,district,image:externalUrl(row.imgUrl||row.thumbnail,{image:true}),url:externalUrl(row.url),description,rawPrice:decodeCultureText(row.price),longitude:Number(row.gpsX)||null,latitude:Number(row.gpsY)||null};
+    }
+    function venueToken(value){return compact(value).replace(/[^가-힣a-zA-Z0-9]/g,'').toLowerCase();}
+    function matchesExhibition(record,exhibition){
+      if(record.province!==exhibition.province)return false;
+      const facility=venueToken(record.venue),place=venueToken(exhibition.place);
+      if(facility.length<3||!(place===facility||place.startsWith(facility)))return false;
+      if(!exhibitionIsCurrent(exhibition))return false;
+      // Do not merge branches in different cities/districts with similar names.
+      return !record.district||!exhibition.district||record.district===exhibition.district||record.district.startsWith(`${exhibition.district} `);
+    }
+    function exhibitionPrice(value){
+      const fee=compact(value);if(isExplicitFree(fee))return 0;
+      if(/별도|상이|조건|회원|부분|일부|부터|~|기부|후원/.test(fee))return null;
+      const direct=numericFee(fee);if(direct!==null)return direct;
+      const match=fee.match(/^(?:전석|일반|성인|어른|관람료|입장료)[:：]?(\d[\d,]*)(?:원)?$/)||fee.match(/(?:성인|어른)[:：]?(\d[\d,]*)원/);
+      return match?Number(match[1].replace(/,/g,'')):null;
+    }
+    async function fetchCulture(endpoint,params){
+      return queueCulture(()=>inNetworkQueue(async()=>{
+        const url=new URL(`https://apis.data.go.kr/B553457/cultureinfo/${endpoint}`);url.search=new URLSearchParams({serviceKey:decodeKeyOnce(API_CONFIG.serviceKey),...params});
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),API_CONFIG.timeoutMs);
+        try{
+          let response;
+          for(let attempt=0;attempt<3;attempt++){
+            response=await fetch(url,{signal:controller.signal,credentials:'omit',headers:{Accept:'application/xml'}});
+            if(response.status!==429||attempt===2)break;
+            await response.text();const retryAfter=Number(response.headers.get('Retry-After'));
+            await new Promise(resolve=>setTimeout(resolve,Math.min(6000,Math.max(1500*(attempt+1),Number.isFinite(retryAfter)?retryAfter*1000:0))));
+          }
+          const body=await response.text();
+          if(body.trim().startsWith('{')){let payload;try{payload=JSON.parse(body);}catch{}const header=payload?.OpenAPI_ServiceResponse?.cmmMsgHeader;if(header)throw apiError(text(header.returnReasonCode),header.returnAuthMsg||header.errMsg);throw new Error('전시 API 응답 형식 변경');}
+          if(!response.ok)throw new Error(`전시 API HTTP ${response.status}`);
+          const xml=new DOMParser().parseFromString(body,'application/xml');if(xml.querySelector('parsererror'))throw new Error('전시 API XML 해석 실패');
+          const code=text(xml.querySelector('header > resultCode')?.textContent||xml.querySelector('returnReasonCode')?.textContent);
+          if(code&&!['00','0'].includes(code))throw apiError(code,xml.querySelector('resultMsg')?.textContent||xml.querySelector('returnAuthMsg')?.textContent);
+          if(!xml.querySelector('response > body'))throw new Error('전시 API 응답 구조 변경');
+          const rows=[...xml.querySelectorAll('body > items > item')].map(item=>Object.fromEntries([...item.children].map(node=>[node.tagName,text(node.textContent)])));
+          return {rows,total:Number(xml.querySelector('body > totalCount')?.textContent||rows.length)};
+        }catch(error){if(error.name==='AbortError')throw new Error('전시 API 연결 시간 초과');if(error instanceof TypeError)throw new Error('전시 API 연결 실패 · 네트워크 또는 CORS 허용 여부 확인 필요');throw error;}
+        finally{clearTimeout(timer);}
+      }));
+    }
+    async function loadExhibitionList(){
+      const status=exhibitionState,now=Date.now();if(status.status==='ready'&&now-status.loadedAt<API_CONFIG.cacheMs)return status.rows.filter(row=>exhibitionIsCurrent(row));
+      if(status.promise)return status.promise;if(status.status==='error')throw status.error;
+      try{const saved=JSON.parse(sessionStorage.getItem('social-battery-exhibitions-v1')||'null');if(saved&&now>=saved.loadedAt&&now-saved.loadedAt<API_CONFIG.cacheMs&&Array.isArray(saved.rows)){Object.assign(status,saved,{status:'ready'});notifyDataStatus();return status.rows.filter(row=>exhibitionIsCurrent(row));}}catch{}
+      status.status='loading';notifyDataStatus();
+      status.promise=(async()=>{try{
+        // No JSON format override: this API is XML-only. Date eligibility is checked locally.
+        const first=await fetchCulture('realm2',{PageNo:'1',numOfrows:'1000',realmCode:'D000'});const all=[...first.rows];
+        for(let page=2;page<=Math.ceil(first.total/1000);page++){const next=await fetchCulture('realm2',{PageNo:String(page),numOfrows:'1000',realmCode:'D000'});all.push(...next.rows);}
+        if(all.length!==first.total)throw new Error('전시 목록 페이지 검증 실패');
+        const rows=[...new Map(all.map(normalizeExhibition).filter(Boolean).map(row=>[row.seq,row])).values()];Object.assign(status,{status:'ready',rows,loadedAt:Date.now(),error:null});
+        try{sessionStorage.setItem('social-battery-exhibitions-v1',JSON.stringify({rows,loadedAt:status.loadedAt}));}catch{}
+        return rows.filter(row=>exhibitionIsCurrent(row));
+      }catch(error){Object.assign(status,{status:'error',rows:[],error});throw error;}finally{status.promise=null;notifyDataStatus();}})();return status.promise;
+    }
+    async function loadExhibitionDetail(seq){
+      const cached=exhibitionDetails.get(seq);if(cached&&Date.now()-cached.loadedAt<(cached.error?30000:API_CONFIG.cacheMs))return cached.promise;
+      {
+        const entry={loadedAt:Date.now(),error:null,promise:null};
+        entry.promise=fetchCulture('detail2',{seq}).then(result=>{const detail=normalizeExhibition(result.rows[0]||{});if(!detail)throw new Error('전시 상세 항목 누락');return detail;}).catch(error=>{entry.error=error;throw error;});
+        exhibitionDetails.set(seq,entry);
+      }
+      return exhibitionDetails.get(seq).promise;
+    }
+    async function enrichMuseumCards(records,budget,shouldContinue=()=>true){
+      return Promise.all(records.map(async record=>{
+        if(record.sourceId!=='museums'||record.exhibition)return record;
+        const candidates=[...(record.exhibitionCandidates||[])].filter(exhibition=>matchesExhibition(record,exhibition)).sort((a,b)=>b.startDate.localeCompare(a.startDate));let errorMessage='',best=null;
+        for(const candidate of candidates.slice(0,3)){
+          if(!shouldContinue())return record;
+          try{const exhibition=await loadExhibitionDetail(candidate.seq);const price=exhibitionPrice(exhibition.rawPrice);
+            if(!matchesExhibition(record,exhibition)||price===null||price>budget)continue;
+            if(!best||price>best.price)best={...record,price,exhibition,exhibitionOnly:false,feeEvidence:`현재 전시 「${exhibition.title}」 · 문화포털 관람료 ${exhibition.rawPrice}`,reason:'현재 진행 중이고 예산에 맞는 전시예요. 이미지와 전시 기간을 확인하고 들러봐요.'};
+            if(price===budget)break;
+          }catch(error){errorMessage=error.message;if(/429|30|22/.test(errorMessage))break;}
+        }
+        if(best)return best;
+        return {...record,exhibitionMessage:errorMessage?`현재 전시 정보를 읽지 못했어요. ${errorMessage}`:candidates.length?'현재 예산으로 관람료를 확인한 전시가 없어요. 기본 관람 정보만 안내해요.':'연결된 현재 전시 정보가 없어요. 공식 홈페이지에서 전시 일정을 확인해보세요.'};
+      }));
+    }
+    function retryExhibitions(){if(exhibitionState.status==='error')Object.assign(exhibitionState,{status:'idle',error:null});for(const [key,value] of exhibitionDetails)if(value.error)exhibitionDetails.delete(key);}
+
+    /* UI STATE: national public data, current exhibitions and local interface state. */
+    const state={province:'',district:'',energy:45,budget:0,companion:'solo',shownIds:[],filterKey:'',request:0,lastResult:null};
+    const $=id=>document.getElementById(id);
+    const getTier=value=>ENERGY_LEVELS.findIndex(level=>value<=level.max);
+    const companionLabels={solo:'혼자',together:'함께',any:'상관없음'};
+    const money=value=>value===0?'무료':`${value.toLocaleString('ko-KR')}원`;
+    function element(tag,className,value){const node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;return node;}
+    function icon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');const use=document.createElementNS(svg.namespaceURI,'use');use.setAttribute('href',`#i-${name}`);svg.append(use);return svg;}
+    function shuffle(items){const result=[...items];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+    function queryKey(){return `${state.province}-${state.district}-${getTier(state.energy)}-${state.companion}-${state.budget}`;}
+    function updateEnergy(value){
+      state.energy=Math.max(0,Math.min(100,Math.round(Number(value))));const level=ENERGY_LEVELS[getTier(state.energy)];
+      document.documentElement.style.setProperty('--charge',level.color);$('energy-value').value=state.energy;
+      $('energy-status').textContent=level.status;$('energy-description').textContent=level.description.replace('\n',' ');
+      $('battery-fill').style.width=`${state.energy}%`;$('battery-range').value=state.energy;
+      $('battery-range').setAttribute('aria-valuetext',`${state.energy}%, ${level.status}`);$('battery-control').style.setProperty('--progress',`${state.energy}%`);
+      updateBudgetCaption();
+      if(queryKey()!==state.filterKey)scheduleRecommendations();else updateContext();
+    }
+    function updateBudget(value){
+      state.budget=Math.max(0,Math.min(20000,Math.round(Number(value)/1000)*1000));
+      $('budget-range').value=state.budget;$('budget-range').style.setProperty('--budget-progress',`${state.budget/200}%`);
+      $('budget-value').value=state.budget===0?'0원':`${state.budget.toLocaleString('ko-KR')}원`;
+      $('budget-range').setAttribute('aria-valuetext',state.budget===0?'0원, 무료 활동만':`1인당 최대 ${money(state.budget)}`);
+      updateBudgetCaption();renderCash(state.budget);
+      if(queryKey()!==state.filterKey)scheduleRecommendations();else updateContext();
+    }
+    function updateBudgetCaption(){
+      $('budget-caption').textContent=state.budget===0?'오늘은 무료로 즐길래요':getTier(state.energy)<=1?'현재 에너지 구간은 무료 산책·자료열람 활동이라 예산을 올려도 요금은 같아요.':'선택 지역 우선 · 예산 안에서 가능한 유료 활동도 먼저 찾아요';
+    }
+    function updateContext(){
+      const count=state.shownIds.length;
+      $('result-context').textContent=`${regionLabel()} 우선 · 에너지 ${state.energy}% · ${companionLabels[state.companion]} · ${state.budget===0?'무료만':`1인 ${money(state.budget)} 이내`}`;
+      document.querySelector('.count').textContent=String(count);document.querySelector('.count').setAttribute('aria-label',`추천 활동 ${count}개`);
+    }
+    function renderDataStatus(){
+      refreshRegionOptions();
+      const relevant=sourcesForTier(getTier(state.energy)),statuses=relevant.map(id=>sourceStates.get(id));
+      if([2,3].includes(getTier(state.energy)))statuses.push(exhibitionState);
+      const loading=statuses.filter(source=>source.status==='loading'),errors=statuses.filter(source=>source.status==='error');
+      $('data-notice').textContent=loading.length?`공공데이터 조회 중 · ${loading.reduce((sum,source)=>sum+(source.page||0),0)}/${loading.reduce((sum,source)=>sum+(source.pages||0),0)||'…'}페이지`:
+        errors.length?'일부 데이터 연결 실패 · 아래 연결 상태에서 원인을 확인할 수 있어요':statuses.every(source=>source.status==='ready')?`공공데이터 연결됨 · ${state.budget===0?'무료 활동만 추천':'예산 이내 활동 추천'} · 전국 이용 가능`:'에너지와 예산에 맞는 공공데이터를 조회해요';
+      $('retry-data').hidden=!errors.length;
+      const list=Object.entries(API_CONFIG.sources).map(([id,source])=>{
+        const status=sourceStates.get(id),row=element('li','source-status');const link=element('a','',source.label);
+        link.href=`https://www.data.go.kr/data/${source.document}/standard.do`;link.target='_blank';link.rel='noopener noreferrer';
+        let detail=status.status==='ready'?`연결됨 · 전국 ${status.locationCount.toLocaleString('ko-KR')}건${status.cached?' · 최근 조회 재사용':''}`:status.status==='loading'?`불러오는 중 · ${status.page}/${status.pages||'…'}페이지`:status.status==='error'?status.error.message:'해당 에너지 구간을 선택하면 조회';
+        row.append(link,element('span',status.status==='error'?'source-error':'',detail));return row;
+      });
+      const extra=element('li','source-status'),sourceLink=element('a','',EXHIBITION_SOURCE.label);sourceLink.href=EXHIBITION_SOURCE.url;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';
+      const exhibitionStatus=exhibitionState.status==='ready'?`연결됨 · 현재 전시 ${exhibitionState.rows.filter(row=>exhibitionIsCurrent(row)).length}개`:exhibitionState.status==='loading'?'전시 목록 불러오는 중':exhibitionState.status==='error'?exhibitionState.error.message:'박물관·미술관 추천 시 조회';
+      extra.append(sourceLink,element('span',exhibitionState.status==='error'?'source-error':'',exhibitionStatus));list.push(extra);$('source-status-list').replaceChildren(...list);
+    }
+    function createCard(activity,index){
+      const card=element('article','card');const top=element('div','card-top'),category=element('div','category');category.append(element('span','card-index',String(index+1).padStart(2,'0')),document.createTextNode(activity.category));
+      const badge=element('span',activity.price===0?'free-badge':'free-badge paid-badge',`₩${activity.price.toLocaleString('ko-KR')}`);badge.setAttribute('aria-label',`1인 기본 이용료 ${activity.price}원`);top.append(category,badge);
+      const row=element('div','place-row'),picture=element('div','place-icon'),info=element('div','place-info');picture.append(icon(activity.icon));
+      info.append(element('span','sample-tag',`${activity.province} ${activity.district}`),element('h3','',activity.name));row.append(picture,info);
+      const details=element('dl','details');for(const [label,value,symbol] of [['주소',activity.address,'pin'],['운영시간 또는 행사기간',activity.hours,'clock']]){const detail=element('div','detail');detail.append(icon(symbol),element('dt','',label),element('dd','',value));details.append(detail);}
+      const reason=element('p','reason');reason.append(element('strong','','추천 이유'),document.createTextNode(activity.reason));
+      const source=element('details','card-source');source.append(element('summary','','요금 근거·출처 확인'),element('p','',activity.feeEvidence),element('p','',activity.note));
+      const sourceLink=element('a','',activity.sourceLabel);sourceLink.href=activity.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';source.append(sourceLink,element('p','',`제공 ${activity.provider} · 자료 기준 ${activity.referenceDate} · 조회 ${seoulToday()} (한국 시간)`));
+      const map=element('a','map-link','지도 검색');map.prepend(icon('pin'));map.append(icon('arrow'));map.href=`https://map.naver.com/p/search/${encodeURIComponent(`${activity.venue} ${activity.address}`)}`;map.target='_blank';map.rel='noopener noreferrer';map.setAttribute('aria-label',`${activity.venue} 지도 검색, 새 탭`);
+      card.append(top,row);if(activity.sourceId==='museums')card.append(createExhibitionPanel(activity));card.append(details,reason,map,source);return card;
+    }
+    function pickRecommendations(items,refresh,limit=3){
+      const arrange=pool=>{const shuffled=shuffle(pool);return refresh?[...shuffled.filter(item=>!state.shownIds.includes(item.id)),...shuffled.filter(item=>state.shownIds.includes(item.id))]:shuffled;};
+      return arrange(items.filter(item=>(Number.isFinite(item.price)&&item.price>=0&&item.price<=state.budget)||(item.exhibitionOnly&&item.price===null))).sort((a,b)=>locationRank(a)-locationRank(b)||(refresh?Number(state.shownIds.includes(a.id))-Number(state.shownIds.includes(b.id)):0)||budgetRank(a)-budgetRank(b)||Number(!!b.exhibitionCandidates?.length)-Number(!!a.exhibitionCandidates?.length)).slice(0,limit);
+    }
+    function budgetRank(record){
+      if(state.budget===0)return 0;
+      if(Number.isFinite(record.price)&&record.price>0)return state.budget-record.price;
+      return record.exhibitionOnly?state.budget+1:state.budget+2;
+    }
+    let recommendationTimer;
+    function scheduleRecommendations(){clearTimeout(recommendationTimer);recommendationTimer=setTimeout(()=>renderRecommendations(),250);}
+    async function renderRecommendations({refresh=false,announce=false}={}){
+      clearTimeout(recommendationTimer);
+      const request=++state.request;state.filterKey=queryKey();const query={province:state.province,district:state.district,tier:getTier(state.energy),companion:state.companion,budget:state.budget};
+      const oldIds=[...state.shownIds];$('cards').replaceChildren();$('cards').setAttribute('aria-busy','true');$('result-feedback').hidden=false;$('result-feedback').textContent='에너지와 예산에 맞는 활동을 불러오고 있어요…';$('refresh').disabled=true;
+      try{
+        const result=await ActivityRepository.list(query);if(request!==state.request)return;
+        if($('results').hidden){state.lastResult=result;return;}
+        const pool=result.items.filter(activity=>((Number.isFinite(activity.price)&&activity.price>=0&&activity.price<=state.budget)||(activity.exhibitionOnly&&activity.price===null&&activity.exhibitionCandidates?.length))&&isActive(activity));
+        const ranked=pickRecommendations(pool,refresh,12),checkedCandidates=[];let cursor=0;const target=state.budget>0&&getTier(state.energy)>=2?6:3;
+        while(checkedCandidates.length<target&&cursor<ranked.length){const amount=Math.min(3,target-checkedCandidates.length),batch=ranked.slice(cursor,cursor+amount);cursor+=amount;const checked=await enrichMuseumCards(batch,state.budget,()=>request===state.request);if(request!==state.request)return;checkedCandidates.push(...checked.filter(activity=>Number.isFinite(activity.price)&&activity.price>=0&&activity.price<=state.budget));}
+        const chosen=pickRecommendations(checkedCandidates,refresh,3);
+        state.shownIds=chosen.map(activity=>activity.id);state.lastResult=result;
+        $('cards').replaceChildren(...chosen.map(createCard));updateContext();
+        const elsewhere=chosen.filter(activity=>locationRank(activity)>0).length;
+        const notes=[];
+        if(state.budget>0&&getTier(state.energy)<=1)notes.push('현재 에너지 구간은 무료 공원·일반 자료열람 활동이에요. 예산을 올려도 유료 활동이 추가되지 않아요.');
+        else if(state.budget>0&&chosen.length&&chosen.every(activity=>activity.price===0))notes.push('현재 우선 추천 조건에서 확인된 활동은 모두 무료예요. 예산을 더 올려도 새 요금대의 활동이 없으면 추천이 같을 수 있어요.');
+        if(elsewhere)notes.push(`${regionLabel()}의 조건에 맞는 활동이 부족해 다른 지역의 활동 ${elsewhere}개를 함께 추천했어요.`);
+        if(chosen.length<3)notes.push(chosen.length?`조건에 맞는 ${chosen.length}개만 찾았어요. 예산이나 동행 조건을 바꿔보세요.`:'조건에 맞는 활동이 없어요. 예산이나 동행 조건을 바꿔보세요.');
+        if(result.failures.length)notes.push(...result.failures.map(failure=>`${failure.label} 연결 실패 — ${failure.message}`));
+        $('result-feedback').textContent=notes.join('\n');$('result-feedback').hidden=!notes.length;
+        if(refresh)showToast(oldIds.slice().sort().join()===state.shownIds.slice().sort().join()?'우선 추천할 수 있는 활동을 모두 보여드렸어요':'새로운 충전 플랜을 골랐어요 ↗');
+        if(announce)$('result-announcement').textContent=`${regionLabel()} 우선, 에너지 ${state.energy}%, 예산 ${money(state.budget)}에 맞는 활동 ${chosen.length}개를 찾았어요.`;
+      }catch(error){if(request!==state.request)return;state.shownIds=[];$('cards').replaceChildren();updateContext();$('result-feedback').hidden=false;$('result-feedback').textContent=`데이터를 불러오지 못했어요. ${error.message}`;}
+      finally{if(request===state.request){$('cards').setAttribute('aria-busy','false');$('refresh').disabled=false;renderDataStatus();}}
+    }
+    let toastTimer;
+    function showToast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.add('visible');toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400);}
+    refreshRegionOptions();renderCash(0);
+    $('province').addEventListener('change',event=>{state.province=event.target.value;state.district='';refreshRegionOptions();renderRecommendations({announce:true});});
+    $('district').addEventListener('change',event=>{state.district=event.target.value;renderRecommendations({announce:true});});
+    $('battery-range').addEventListener('input',event=>updateEnergy(event.target.value));$('battery-range').addEventListener('change',()=>renderRecommendations({announce:true}));
+    $('budget-range').addEventListener('input',event=>updateBudget(event.target.value));$('budget-range').addEventListener('change',()=>renderRecommendations({announce:true}));
+    document.querySelectorAll('input[name="companion"]').forEach(input=>input.addEventListener('change',event=>{state.companion=event.target.value;renderRecommendations({announce:true});}));
+    $('recommend').addEventListener('click',()=>{$('results').hidden=false;$('result-feedback').hidden=false;renderRecommendations({announce:true});$('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});
+    $('refresh').addEventListener('click',()=>renderRecommendations({refresh:true,announce:true}));
+    $('retry-data').addEventListener('click',()=>{ActivityRepository.retryFailed();renderRecommendations({announce:true});});
+    function regionLabel(){return state.province?`${state.province}${state.district?` ${state.district}`:' 전체'}`:'전국';}
+    function locationRank(record){if(!state.province)return 0;if(record.province!==state.province)return 2;if(state.district&&record.district!==state.district)return 1;return 0;}
+    function refreshRegionOptions(){
+      const provinces=[...REGION_INDEX.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
+      const populate=(select,values,placeholder,selected)=>{const options=[element('option','',placeholder),...values.map(value=>{const option=element('option','',value);option.value=value;return option;})];options[0].value='';select.replaceChildren(...options);select.value=selected;};
+      populate($('province'),provinces,'전국',state.province);
+      const districts=[...(REGION_INDEX.get(state.province)||[])].sort((a,b)=>a.localeCompare(b,'ko'));
+      populate($('district'),districts,state.province?'시·군·구 전체':'시·군·구',state.district);$('district').disabled=!state.province||!districts.length;
+    }
+    function cashSvg(tag,attributes={},value){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [name,content] of Object.entries(attributes))node.setAttribute(name,String(content));if(value!==undefined)node.textContent=value;return node;}
+    function renderCash(budget){
+      const root=$('cash-art');const svg=cashSvg('svg',{viewBox:'0 0 280 140','aria-hidden':'true'});const notes=[];let rest=budget;
+      for(const amount of [10000,5000,1000]){const count=Math.floor(rest/amount);for(let i=0;i<count;i++)notes.push(amount);rest%=amount;}
+      if(!notes.length){
+        svg.append(cashSvg('rect',{x:40,y:24,width:196,height:96,rx:16,fill:'#edf0ff',stroke:'#304ffe','stroke-width':2}),cashSvg('path',{d:'M43 49H234 M45 42L214 27',fill:'none',stroke:'#b9c4ff','stroke-width':2}),cashSvg('rect',{x:183,y:61,width:55,height:35,rx:10,fill:'#304ffe'}),cashSvg('circle',{cx:202,cy:78,r:3,fill:'#d7ff3f'}),cashSvg('circle',{cx:122,cy:76,r:30,fill:'#d7ff3f'}),cashSvg('text',{x:122,y:85,'text-anchor':'middle','font-size':25,'font-weight':850,fill:'#304ffe'},'₩0'));
+      }else{
+        const colors={1000:['#dce9ff','#426db4'],5000:['#ffe5cb','#9c6436'],10000:['#d8f3d5','#3a794a']};
+        [...notes].reverse().forEach((amount,index)=>{
+          const count=notes.length,angle=count===1?-3:-7+index*(13/Math.max(1,count-1));const group=cashSvg('g',{transform:`translate(${index*1.2},${(count-index-1)*1.8}) rotate(${angle} 140 70)`});const [fill,ink]=colors[amount];
+          group.append(cashSvg('rect',{x:31,y:21,width:212,height:96,rx:8,fill,stroke:ink,'stroke-width':1.6}),cashSvg('rect',{x:39,y:29,width:196,height:80,rx:3,fill:'none',stroke:ink,'stroke-opacity':.3}),cashSvg('path',{d:'M50 47h22M50 54h17M50 61h12M204 80h20M209 87h15M214 94h10',stroke:ink,'stroke-opacity':.35,'stroke-width':2}),cashSvg('circle',{cx:139,cy:67,r:25,fill:'none',stroke:ink,'stroke-width':1.5}),cashSvg('path',{d:'m139 49 4 12 12 6-12 4-4 13-5-13-12-4 12-6Z',fill:ink,'fill-opacity':.16}),cashSvg('text',{x:139,y:75,'text-anchor':'middle','font-size':25,'font-weight':850,fill:ink},'₩'),cashSvg('text',{x:52,y:98,'font-size':12,'font-weight':800,fill:ink},amount.toLocaleString('ko-KR')),cashSvg('text',{x:224,y:46,'text-anchor':'end','font-size':12,'font-weight':800,fill:ink},amount.toLocaleString('ko-KR')));svg.append(group);
+        });
+      }
+      root.replaceChildren(svg);root.setAttribute('aria-label',budget===0?'0원, 비어 있는 지갑':`${budget.toLocaleString('ko-KR')}원 지폐 그래픽`);
+      const labels={10000:'만원권',5000:'오천원권',1000:'천원권'};
+      $('cash-composition').textContent=notes.length?[10000,5000,1000].map(amount=>{const count=notes.filter(value=>value===amount).length;return count?`${labels[amount]} ${count}장`:'';}).filter(Boolean).join(' · '):'지갑은 가볍게, 재미는 가득하게';
+    }
+    function createExhibitionPanel(activity){
+      const panel=element('section','exhibition-panel');panel.setAttribute('aria-label',`${activity.name} 현재 전시`);
+      const exhibition=activity.exhibition;
+      if(!exhibition){
+        panel.append(element('p','exhibition-unavailable',activity.exhibitionMessage||'현재 전시 정보를 확인할 수 없어요. 공식 홈페이지에서 전시 일정을 확인해주세요.'));
+        let homepage=activity.homepage;if(homepage&&!/^https?:\/\//.test(homepage))homepage=`https://${homepage}`;homepage=externalUrl(homepage);
+        if(homepage){const link=element('a','exhibition-link','공식 전시 일정 확인 ↗');link.href=homepage;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);}return panel;
+      }
+      panel.append(element('div','exhibition-kicker','지금 진행 중인 전시'));
+      const frame=element('div','exhibition-image-frame');
+      if(exhibition.image){const image=element('img','exhibition-image');image.src=exhibition.image;image.alt=`${exhibition.title} 전시 포스터`;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>{image.hidden=true;frame.append(element('span','image-unavailable','공식 포스터를 불러오지 못했어요'));},{once:true});frame.append(image);}
+      else frame.append(element('span','image-unavailable','제공된 전시 이미지가 없어요'));
+      panel.append(frame,element('h4','exhibition-title',exhibition.title),element('p','exhibition-dates',`${exhibition.startDate} ~ ${exhibition.endDate}`));
+      const description=exhibition.description?`${exhibition.description.slice(0,100)}${exhibition.description.length>100?'…':''}`:`${exhibition.place}에서 진행 중인 전시예요.`;
+      panel.append(element('p','exhibition-description',description),element('p','exhibition-price',`전시 관람료 ${exhibition.rawPrice}`));
+      if(exhibition.url){const link=element('a','exhibition-link','전시 자세히 보기 ↗');link.href=exhibition.url;link.target='_blank';link.rel='noopener noreferrer';panel.append(link);}
+      const credit=element('a','exhibition-credit','전시·이미지 출처 문화포털');credit.href=EXHIBITION_SOURCE.url;credit.target='_blank';credit.rel='noopener noreferrer';panel.append(credit);return panel;
+    }
+
+    updateEnergy(45);
+  </script>
+</body>
+</html>
